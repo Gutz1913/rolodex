@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import '../data/contact.dart';
 import '../data/contact_group.dart';
 import '../main.dart';
+import 'contacts.dart';
 
 class ContactGroupsPage extends StatelessWidget {
   const ContactGroupsPage({super.key});
@@ -9,11 +10,13 @@ class ContactGroupsPage extends StatelessWidget {
   @override 
   Widget build(BuildContext context) {
     return _ContactGroupsView(
-      selectedListId: 0,
-      onListSelected: (list) {
-        debugPrint(list.toString());
-      }
-    );
+      onListSelected: (list) => Navigator.of(context).push(
+        CupertinoPageRoute<void>(
+          title: list.title,
+          builder: (context) => ContactListsPage(listId: list.id),
+        ),
+      ),
+    );    
   }
 }
 
@@ -79,4 +82,23 @@ Widget _buildTrailing(List<Contact> contacts, BuildContext context) {
       ),
     ],
   );
+}
+
+class ContactGroupsSidebar extends StatelessWidget {
+  const ContactGroupsSidebar({
+    super.key,
+    required this.selectedListId,
+    required this.onListSelected,
+  });
+
+  final int selectedListId;
+  final void Function(int) onListSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ContactGroupsView(
+      selectedListId: selectedListId,
+      onListSelected: (list) => onListSelected(list.id),
+    );
+  }
 }
