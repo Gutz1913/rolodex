@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:rolodex/screens/adaptive_layout.dart';
 import 'data/contact_group.dart';
 
 final contactGroupsModel = ContactGroupsModel();
@@ -20,7 +21,7 @@ class RolodexApp extends StatelessWidget {
           darkColor: Color(0xFF1D1D1D),
         ),
       ),
-      home: CupertinoPageScaffold(child: Center(child: Text('Hello Rolodex!'))),
+      home: AdaptiveLayout(),
     );
   }
 }
